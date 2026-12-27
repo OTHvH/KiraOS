@@ -1,0 +1,18 @@
+globalThis.h=(t,p,...c)=>({t,p:p??{},c}); await import('./mock.mjs'); import {execSync} from 'child_process'; import http from 'http'; import fs from 'fs'
+const log=[]; globalThis.FileManager={temporaryDirectory:'/tmp/sn/html',writeAsBytesSync:(p,b)=>{fs.writeFileSync(p,b)}}; globalThis.AVPlayer=class{setSource(p){log.push('source '+p);return true} play(){log.push('app tone plays')} pause(){log.push('app tone stops')}}
+globalThis.SharedAudioSession={async setCategory(c,o){log.push(c+' '+o)},async setActive(){}}; globalThis.Pasteboard={setString:t=>log.push('copied '+t)}
+/* the server: the phone gives the code 12 s after it was shown, then the page has 40 s to answer */
+http.createServer((q,a)=>{const u=new URL(q.url,'http://x'); if(u.pathname=='/link'){const s=(Date.now()-u.searchParams.get('t'))/1000; a.end(s>12&&s<52?'yes':'wait')} else {a.setHeader('content-type','text/html');a.end(fs.readFileSync('/tmp/bt/web/site/login.html'))}}).listen(8099)
+import('./ui.out.mjs').catch(e=>console.log('LOAD',e))
+const S=ms=>new Promise(r=>setTimeout(r,ms)), texts=()=>find('Text').map(t=>t.c.join('')).filter(t=>t.trim()).concat(find('Button').map(b=>'['+b.p.title+']')); const dark=()=>find('WebView',x=>x.p.frame?.maxWidth).length>0
+await S(3500); const net=(await import('net')).default; let taken=0,keys=[],top='';const c=net.connect(1082,'127.0.0.1');const ans=()=>{const a=Buffer.alloc(32);a[0]=0xA5;a.writeUInt32LE(taken,1);a[5]=keys.length&255;keys.slice(-8).forEach((k,i)=>a[6+((keys.length-Math.min(8,keys.length)+i)&7)]=k);a[30]=6;a[31]=0x5A;c.write(a)}
+let buf=Buffer.alloc(0),seen=[];c.on('data',d=>{buf=Buffer.concat([buf,d]);while(buf.length>=3){const l=buf.readUInt16LE(1);if(buf.length<3+l)break;const m=buf.subarray(3,3+l);if(buf[0]==2)ans();else{taken+=l;if(m[0]==76&&m[1]==0){top=m.subarray(3,3+m[2]).toString();if(seen.at(-1)!=top)seen.push(top)}}buf=buf.subarray(3+l)}});c.on('close',()=>console.log('NOKIA: closed'));ans();
+const beat=setInterval(ans,700); const P=globalThis.__p; await S(1500)
+find("VStack",w=>w.p.onTapGesture)[0]?.p.onTapGesture();await S(800);console.log('black:',dark());
+keys.push(9);ans();await S(700);console.log('green key: black?',dark(),'Nokia says',top);keys.push(0x89,9);ans();await S(700);console.log('again: black?',dark(),top)
+P.open('http://127.0.0.1:8099/login.html');await S(3000);console.log('1',P.stage,'black?',dark(),texts());await S(3500);console.log('2',P.stage,texts(),'Nokia:',top)
+const w=P.tab.web;await w.evaluateJavaScript("return document.querySelector('button').click(),1");await S(2500);console.log('3',P.stage,P.code,texts(),'Nokia:',top,log)
+console.log('page tone',await w.callAsyncJavaScript('return await nkAwake(true)'),'sound sent for it?',await w.evaluateJavaScript("return window.nkSound"))
+const freeze=+(process.argv[2]||15); phase.forEach(f=>f('background'));await S(300);const pids=fs.readdirSync('/proc').filter(p=>{try{return /^\d+$/.test(p)&&fs.readFileSync('/proc/'+p+'/cmdline','utf8').includes('user-data-dir=/tmp/sn/chrome')&&/chrome/.test(fs.readFileSync('/proc/'+p+'/comm','utf8'))}catch{return false}});console.log('stopping',pids.length);
+pids.forEach(p=>process.kill(+p,'SIGSTOP')); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,freeze*1000); pids.forEach(p=>process.kill(+p,'SIGCONT')); phase.forEach(f=>f('active'));
+await S(1500);console.log('4 back after',freeze,P.stage,P.slept,texts(),'connected',P.connected);for(let i=0;i<12&&P.stage!='in';i++)await S(1000);await S(1300);console.log('5',P.stage,texts(),'Nokia:',top,log.slice(-3)); console.log('Nokia read',seen); process.exit()

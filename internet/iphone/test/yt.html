@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta name=viewport content="width=device-width"><title>Like YouTube</title>
+<style>body{margin:0;background:#222;color:#eee;font:15px sans-serif}header{position:fixed;top:0;left:0;right:0;height:48px;background:#333;z-index:4}header button{margin:8px}
+#app{padding-top:48px}#pc{position:relative;contain:layout paint;transform:translateZ(0);overflow:hidden;background:#000;z-index:2;width:100%}@media(orientation:portrait){#pc{position:sticky;top:48px}}
+.vc{position:relative;width:100%;height:100%}video{position:absolute;display:block}.caption-window{position:absolute;left:20px;bottom:20px;z-index:40;font-size:11px}#nx{position:fixed;left:8px;right:8px;bottom:16px;height:54px;background:#432;z-index:5;border-radius:9px}</style>
+<header><b>YouTube</b><button id=fs onclick="v.webkitEnterFullscreen?v.webkitEnterFullscreen():v.requestFullscreen()">Full</button></header><div id=app><div id=pc><div class=vc><video id=v autoplay playsinline></video><div class=caption-window><span class=caption-visual-line>[Music] and some words that are sung</span></div></div></div><h2>Title of the film</h2><div id=l></div></div><div id=nx>Next: Mix</div>
+<script>for(let i=0;i<30;i++)l.innerHTML+='<p>Film '+i+'<br>text</p>';
+function lay(){var w=innerWidth,h=Math.round(w*9/16);pc.style.height=h+'px';v.style.width=w+'px';v.style.height=h+'px';v.style.left='0px';v.style.top='0px';v.style.position='absolute'}
+if(/plain/.test(location.search))document.querySelector('.caption-window').remove();
+lay();addEventListener('resize',()=>{lay();setTimeout(lay,400)});setInterval(lay,1500);if(/scr/.test(location.hash+location.search))setTimeout(()=>scrollTo(0,97),500);
+var s=new (window.MediaSource||window.ManagedMediaSource)();v.disableRemotePlayback=true;v.src=URL.createObjectURL(s);s.addEventListener('sourceopen',async()=>{async function feed(u,t){var b=s.addSourceBuffer(t),d=new Uint8Array(await(await fetch(u)).arrayBuffer());for(let i=0;i<d.length;i+=333333){b.appendBuffer(d.subarray(i,i+333333));await new Promise(r=>b.onupdateend=r)}}
+await Promise.all([feed("v.mp4","video/mp4; codecs=\"avc1.42c01e\""),feed("a.mp4","audio/mp4; codecs=\"mp4a.40.2\"")])},{once:true})</script>

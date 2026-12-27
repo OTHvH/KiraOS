@@ -1,0 +1,18 @@
+# never: backups, firmware, sign-ins, logs
+*.bin
+!card/**/*.BIN
+fw/
+phone-backup/
+browser-data/
+results/
+recent.txt
+favourites-before.txt
+internet/pc/program/ads.txt
+# made by the builds
+out/
+__pycache__/
+*.snap
+themes/source/work/
+themes/looks/*.LKS
+internet/iphone/ads.made.js
+internet/iphone/Nokia/parts.ts

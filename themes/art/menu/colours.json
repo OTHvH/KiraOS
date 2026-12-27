@@ -1,0 +1,102 @@
+{
+ "DUSK": [
+  {
+   "bg": "120B18",
+   "ink": "FFF3EA",
+   "pa": "2C1B33",
+   "ac": "FF8A3D",
+   "on": "120B18",
+   "edge": "FF8A3D",
+   "line": "FF8A3D"
+  },
+  {
+   "bg": "FFF0E4",
+   "ink": "2C1B33",
+   "pa": "FFFFFF",
+   "ac": "A83C10",
+   "on": "FFF0E4",
+   "edge": "A83C10",
+   "line": "A83C10"
+  }
+ ],
+ "TOWN": [
+  {
+   "bg": "091422",
+   "ink": "FAF7D6",
+   "pa": "0F243A",
+   "ac": "FFD65C",
+   "on": "091422",
+   "edge": "C98A2B",
+   "line": "FFD65C"
+  },
+  {
+   "bg": "F7F4D8",
+   "ink": "0F243A",
+   "pa": "E1EBCF",
+   "ac": "B53D26",
+   "on": "FFFDF0",
+   "edge": "7E2A1A",
+   "line": "B53D26"
+  }
+ ],
+ "NEON": [
+  {
+   "bg": "0B0620",
+   "ink": "F4F0FF",
+   "pa": "1E1242",
+   "ac": "35105F",
+   "on": "FFFFFF",
+   "edge": "FF3DA5",
+   "line": "28E0FF"
+  },
+  {
+   "bg": "FBEFFC",
+   "ink": "2A0F55",
+   "pa": "FFFFFF",
+   "ac": "FFFFFF",
+   "on": "A01064",
+   "edge": "D4127F",
+   "line": "7A35D6"
+  }
+ ],
+ "SAKURA": [
+  {
+   "bg": "FFF3F4",
+   "ink": "2A3A66",
+   "pa": "FFFFFF",
+   "ac": "B02A50",
+   "on": "FFFFFF",
+   "edge": "F0A0B4",
+   "line": "B02A50"
+  },
+  {
+   "bg": "171B38",
+   "ink": "FFF1F3",
+   "pa": "262C52",
+   "ac": "FF9DB8",
+   "on": "171B38",
+   "edge": "FFD3DE",
+   "line": "FF9DB8"
+  }
+ ],
+ "ZELLIGE": [
+  {
+   "bg": "0C2F33",
+   "ink": "FFF6DF",
+   "pa": "15454A",
+   "ac": "F2B84A",
+   "on": "0C2F33",
+   "edge": "9E4A2A",
+   "line": "F2B84A"
+  },
+  {
+   "bg": "FBF3E0",
+   "ink": "123A3E",
+   "pa": "FFFFFF",
+   "ac": "9E4A2A",
+   "on": "FFF6DF",
+   "edge": "F2B84A",
+   "line": "9E4A2A"
+  }
+ ]
+}

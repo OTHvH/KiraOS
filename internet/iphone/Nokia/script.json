@@ -1,0 +1,9 @@
+{
+  "name": "Nokia",
+  "entry": "index.tsx",
+  "icon": "iphone.radiowaves.left.and.right",
+  "color": "rgba(40, 90, 60, 1)",
+  "version": "1.6.0",
+  "runInApp": true,
+  "description": "Websites for the Nokia over the iPhone's Bluetooth hotspot, without a PC. Keep it open while the Nokia uses it."
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>html,body{margin:0;height:100%;background:#000;color:#8a8a8a;font:15px/1.45 -apple-system,sans-serif;overflow:hidden;-webkit-user-select:none}
+</style></head>
+<body><canvas id="c" hidden></canvas><script>/*CODEC*/
+/*CALM*/
+var calm = nkCalm()
+var codec = nokiaCodec(), canvas = document.getElementById('c'), pen = canvas.getContext('2d', { willReadFrequently: true })
+function text64(b) { var s = '', i; for (i = 0; i < b.length; i += 8190) s += btoa(String.fromCharCode.apply(null, b.subarray(i, i + 8190))); return s }
+function pack(o) { o.bytes = text64(o.bytes); return JSON.stringify(o) }
+var pages = [], used = null                          // pictures of a film that wait for their sound
+async function nkPage(png, w, h, number) {
+  var a = atob(png), b = new Uint8Array(a.length), i, p; for (i = 0; i < a.length; i++) b[i] = a.charCodeAt(i)
+  p = await createImageBitmap(new Blob([b], { type: 'image/png' }))
+  if (canvas.width != w || canvas.height != h) { canvas.width = w; canvas.height = h }
+  pen.imageSmoothingQuality = 'high'; pen.drawImage(p, 0, 0, w, h); var n = p.width; p.close && p.close()
+  pages.push([number, codec.thin(pen.getImageData(0, 0, w, h).data, w, h)]); if (pages.length > 90) pages.shift(); return n
+}
+// A film's own picture, over the last picture of the page
+async function nkFilm(jpeg, at, w, h, number) {
+  if (canvas.width != w || canvas.height != h) return 0
+  var a = atob(jpeg), b = new Uint8Array(a.length), i, p; for (i = 0; i < a.length; i++) b[i] = a.charCodeAt(i)
+  p = await createImageBitmap(new Blob([b], { type: 'image/jpeg' }))
+  if (canvas.width != w || canvas.height != h) return 0
+  var x = Math.round(at[0] * w), y = Math.round(at[1] * h), fw = Math.round(at[2] * w), fh = Math.round(at[3] * h), d
+  pen.imageSmoothingQuality = 'high'; pen.drawImage(p, x, y, fw, fh); p.close && p.close()
+  d = pen.getImageData(0, 0, w, h).data; calm(d, w, h, x, y, fw, fh, Date.now())
+  pages.push([number, codec.thin(d, w, h)]); if (pages.length > 90) pages.shift(); return 1
+}
+function nkBegin(rows, films) { codec.begin(rows, films); return 1 }
+function nkPaint(vx, vy, turned, budget, at, number) {
+  while (pages.length && pages[0][0] <= number) used = pages.shift()[1]
+  if (used) codec.use(used)
+  return pack(codec.paint(vx, vy, turned, budget, at)) }
+function nkSharpen(room, at) { return pack(codec.sharpen(room, at)) }
+</script></body></html>

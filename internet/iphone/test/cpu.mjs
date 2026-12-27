@@ -1,0 +1,13 @@
+// How much work is it? node cpu.mjs program.mjs : a pretend Nokia that takes 60 KB a second; processor time of the browser and of the program
+await import('/tmp/sn/test/mock.mjs'); import fs from 'fs'; import net from 'net'; import {spawn,execSync} from 'child_process'
+const kids=[spawn('python3',['/tmp/sn/test/slow.py','0'],{stdio:'ignore'}),spawn('python3',['/tmp/sn/test/serve.py','8098','/tmp/sn/media'],{stdio:'ignore'})]; process.on('exit',()=>kids.forEach(k=>k.kill()))
+const {Program}=await import('/tmp/sn/test/'+process.argv[2]); const p=new Program(); p.redraw=()=>{const w=p.tab.web;w.up.then(()=>w.size(p.width,p.height))}; p.run(); const S=ms=>new Promise(r=>setTimeout(r,ms)); await S(2500)
+let taken=0,ready=0,keys=[]; const c=net.connect(1082,'127.0.0.1'); const ans=()=>{const a=Buffer.alloc(32);a[0]=0xA5;a.writeUInt32LE(taken,1);a[5]=keys.length&255;for(let i=0;i<Math.min(8,keys.length);i++){const n=keys.length-1-i;a[6+(n&7)]=keys[n]}a[30]=7;a[31]=0x5A;c.write(a)}
+let buf=Buffer.alloc(0),want=0; c.on('data',d=>{buf=Buffer.concat([buf,d]);while(buf.length>=3){const l=buf.readUInt16LE(1);if(buf.length<3+l)break;if(buf[0]==2)want=1;else ready+=l;buf=buf.subarray(3+l)}}); setInterval(()=>{const o=taken;taken=Math.min(ready,taken+1200);if(want||taken-o>800){want=0;ans()}},20); ans()
+const cpu=()=>{let s=0;for(const d of fs.readdirSync('/proc'))if(/^\d+$/.test(d))try{const cmd=fs.readFileSync('/proc/'+d+'/cmdline','utf8');if(/chrome/.test(cmd)&&/sn.chrome|type=/.test(cmd)){const t=fs.readFileSync('/proc/'+d+'/stat','utf8').split(') ')[1].split(' ');s+=+t[11]+ +t[12]}}catch{}return s/100+process.cpuUsage().user/1e6+process.cpuUsage().system/1e6}
+const key=k=>{keys.push(k);ans();setTimeout(()=>{keys.push(k|128);ans()},90)}
+const run=async(n,s,f)=>{const a=cpu(),sh=p.shots,b=ready,t=Date.now();for(let i=0;i<s;i++){f&&f(i);await S(1000)}const q=(Date.now()-t)/1000;console.log(n.padEnd(34),'processor',((cpu()-a)/q*100).toFixed(0)+'%','pictures of the page',((p.shots-sh)/q).toFixed(1)+'/s','film',p.filmRate.toFixed(1)+'/s','to the Nokia',((ready-b)/q/1000).toFixed(1)+' KB/s')}
+await S(3000); console.log('connected',p.connected,p.trouble,p.waiter.problem,'got',ready); p.open('http://127.0.0.1:8099/index.html'); await S(4000); console.log(p.connected,p.tab.url,p.trouble)
+await run('reading, a key every 4 s',24,i=>i%4==0&&key(i%8?16+2:16+8)); await run('page left alone',20)
+p.open('http://127.0.0.1:8099/m/tube.html'); await S(8000); await run('film',24)
+p.open('http://127.0.0.1:8099/two.html'); await S(3000); await run('another page after the film',10); process.exit()

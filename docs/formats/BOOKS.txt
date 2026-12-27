@@ -1,0 +1,45 @@
+FILES FOR THE BOOKS AND MANGA APPS, version 1
+Little endian. Every part starts on a 512-byte block; "block" numbers count from the start of the file.
+Pictures of text are 2 bits per dot, left dot in the high bits, rows of whole bytes: 0 = paper, 3 = ink.
+
+HEAD (block 0 of .NKB and .NKS)
+  0   'NKBK' book, 'NKMS' manga series
+  4   u16 version = 1
+  6   u16 flags: 1 = reads from right to left
+  8   u32 id                          used for the saved place
+  12  u32 length                      book: letters in the text; manga: number of chapters
+  16  u32 block of the cover          48x64 dots, 4 bits per dot, 16 greys, 3 blocks
+  20  u32 block of the title          160x48 dots text picture, 4 blocks
+  24  u32 block of the contents
+  28  u32 number of contents entries
+  32  book only, 3 times (small, medium, large): u32 pages, u32 block of the page table
+
+CONTENTS ENTRY = 2 blocks
+  0   u32 place of the chapter in the text (book) or pages in it (manga)
+  4   u32 manga: which file it is in the folder, in the order they were made
+  8   char name[8]                    manga: file name of the chapter, filled with spaces
+  36  208x19 dots text picture
+
+BOOK PAGE TABLE: 64 entries per block: u32 block of the page, u32 place of its first letter
+BOOK PAGE: 240x296 text picture (17760 bytes), packed:
+  a control byte, then 8 items, lowest bit first. Bit 1: one plain byte.
+  Bit 0: two bytes a, b: copy (b >> 3) + 3 bytes from (a | (b & 7) << 8) + 1 bytes back,
+  at most 1024. Before the start of the page there are 1024 bytes of 0.
+
+MANGA: APPS\MANGA\NAME.NKS is the series, the folder APPS\MANGA\NAME\ has its chapters (.NKM).
+CHAPTER FILE
+  block 0: 'NKMG', u16 version = 1, u16 0, u32 pages
+  from block 1: 8 pages per block, 64 bytes each:
+    3 times (whole page, near, very near): u16 width, u16 height, u32 block. Width 0 = not there.
+    u16 palette[16] in 5-6-5, 8 bytes 0
+  The picture: tiles of 64x16 dots, 4 bits per dot, left dot in the high half, one tile = one block,
+  row by row, filled up at the right and bottom edge.
+
+MANHWA: APPS\MANHWA\NAME.NKS is the series, the folder APPS\MANHWA\NAME\ has its parts (.NKW).
+The .NKS is the same as for manga; "pages in it" is the length in screens.
+The place of a series is part * 65536 + row / 16, counted in rows of the 240 wide size.
+PART FILE (.NKW), one long picture in two sizes
+  block 0: 'NKWT', u16 version = 1, u16 0, then twice (240 and 360 wide): u32 width, u32 height, u32 block
+  The picture: bands of 64 rows, one after the other, all the same length.
+  A band: one block with u16 palette[256] in 5-6-5, then width x 64 bytes, 1 byte per dot,
+  row by row, filled up to whole blocks (31 blocks per band at 240 wide, 46 at 360 wide).

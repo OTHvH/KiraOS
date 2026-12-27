@@ -1,0 +1,14 @@
+<!DOCTYPE html><title>work</title><script>
+var r={};function put(k,v){r[k]=v}
+var W="postMessage('ok');onmessage=function(e){postMessage('echo')}";
+var b=new Worker(URL.createObjectURL(new Blob([W])));b.onmessage=function(e){put('blob',e.data)};
+var f=new Worker('/w1.js');f.onmessage=function(e){put('file',e.data)};
+var n=new Worker('/w2.js');n.onmessage=function(e){put('nested',e.data)};
+var m=new Worker('/w1.js',{type:'module'});m.onmessage=function(e){put('module',e.data)};
+var s=new SharedWorker('/w3.js');s.port.onmessage=function(e){put('shared',e.data)};s.port.start();
+navigator.serviceWorker.register('/w4.js').then(function(g){put('reg','ok');return navigator.serviceWorker.ready}).then(function(g){var c=new MessageChannel();c.port1.onmessage=function(e){put('service',e.data)};g.active.postMessage('x',[c.port2])}).catch(function(e){put('reg',''+e)});
+var i=document.createElement('iframe');i.src='http://localhost:8099/two.html';i.onload=function(){put('frame','ok')};document.documentElement.append(i);
+var j=document.createElement('iframe');j.srcdoc='x';j.onload=function(){put('srcdoc','ok')};document.documentElement.append(j);
+var a=document.createElement('iframe');a.sandbox='allow-scripts';a.src='/wf.html';document.documentElement.append(a);onmessage=function(e){put('sand',e.data)};
+</script>
+<script>setTimeout(function(){fetch('/report?'+encodeURIComponent('workers '+JSON.stringify(r)))},4000)</script>

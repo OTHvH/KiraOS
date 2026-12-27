@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf8><title>Ad test</title><body style="font:20px sans-serif;margin:0">
+<div id=t>Real text of the page</div><img src="http://ad.doubleclick.net/x.gif" onerror="rep('ad picture blocked')">
+<ins class="adsbygoogle" style="display:block;height:300px;background:red">AD</ins>
+<button id=b style="position:fixed;left:40px;top:120px;width:280px;height:150px;font-size:22px">1 pop</button>
+<script>
+function rep(t){fetch('/report?'+encodeURIComponent(t))}
+setTimeout(function(){var w=window.open('http://127.0.0.1:8099/two.html');rep('timer window '+(w?'object':'null'))},1200);
+setTimeout(function(){rep('ins '+getComputedStyle(document.querySelector('ins')).display)},1500);
+var n=0;b.onclick=function(){n++;rep('click '+n);
+if(n==1){window.open('http://popads.net/x');window.open('http://localhost:8099/index.html');b.textContent='2 cover'}
+else if(n==2){var a=document.createElement('a');a.href='http://localhost:8099/index.html';a.target='_blank';a.style.cssText='position:fixed;inset:0;z-index:99999;opacity:0';a.textContent='x';document.body.append(a);b.textContent='3 leave'}
+else if(n==3){b.textContent='4 own';location.href='http://ad.doubleclick.net/go'}
+else window.open('/two.html')}
+</script>

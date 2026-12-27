@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf8><title>(1) WhatsApp</title><style>
+body{margin:0;background:#161717;color:#eee;font:16px sans-serif;min-width:748px;height:100vh;overflow:auto}#app,.w,.scr{height:100%;min-width:748px}
+.two{display:flex;height:100%;min-width:748px;position:relative}header.r{width:64px;flex:0 0 64px;background:#1d1f1f;border-right:1px solid #333}
+header.r>div{display:flex;flex-direction:column;justify-content:space-between;height:100%}header.r button{width:40px;height:40px;margin:4px 10px;border-radius:50%;background:#333;color:#fff}
+.over{position:absolute;left:64px;top:0;height:100%;width:40%;pointer-events:none}.over>div{height:100%;position:absolute;width:100%}.list{flex:0 0 40%;height:100%;border-right:1px solid #333}.chat{flex:1 1 auto;height:100%}
+#side{height:100%;display:flex;flex-direction:column}#pane-side{overflow:auto;flex:1}.row{display:flex;height:72px;align-items:center;border-bottom:1px solid #222}.row i{width:48px;height:48px;border-radius:50%;margin:0 12px;background:#58a}
+#main{display:flex;flex-direction:column;height:100%}#main header{height:58px;background:#1d1f1f;padding:10px;box-sizing:border-box}.msgs{flex:1;overflow:auto;padding:8px}.m{background:#0b5c3f;margin:6px 6px 6px 60px;padding:8px;border-radius:8px}footer{padding:8px;background:#1d1f1f}footer div{background:#333;padding:10px;border-radius:20px}
+</style><div id=app><div class=w><div class=scr data-testid="wa-web-main-screen"><div class="two">
+<header class=r data-testid="chatlist-header"><div><div data-testid="navbar-primary-section"><div><div><button data-navbar-item=true aria-pressed=true>C</button></div><div><button data-navbar-item=true id=st>S</button></div><div></div><hr></div></div><div data-testid="navbar-footer-section"><div><button data-navbar-item=true>P</button></div></div></div></header>
+<div class=over><div data-testid="drawer-left"></div><div data-testid="drawer-middle"></div></div>
+<div class=list><div id=side><header><h2 style="margin:10px 16px">WhatsApp</h2></header><input placeholder="Search or start a new chat" style="margin:0 12px;padding:9px;border-radius:20px"><div id=pane-side role=grid></div></div></div>
+<div class=chat id=c4><div style="text-align:center;margin-top:120px">Download WhatsApp for Windows</div></div></div></div></div></div><script>
+var p=document.getElementById('pane-side');for(let i=0;i<30;i++){let d=document.createElement('div');d.className='row';d.setAttribute('role','row');d.innerHTML='<i style="background:hsl('+i*47+',50%,50%)"></i><div><b>Person '+i+'</b><br><small>Last message number '+i+' of this chat</small></div>';d.onclick=function(){open1(i)};p.append(d)}
+var empty=document.getElementById('c4').innerHTML;
+function open1(i){var t='';for(var k=0;k<20;k++)t+='<div class=m>Message '+k+' from person '+i+' with <a href="http://127.0.0.1:8099/two.html" target=_blank>a link</a></div>';document.getElementById('c4').innerHTML='<div id=main><header>Person '+i+'</header><div class=msgs>'+t+'</div><footer><div contenteditable=true role=textbox id=ed></div></footer></div>';var m=document.querySelector('.msgs');m.scrollTop=9e9;document.getElementById('ed').focus()}
+document.getElementById('st').onclick=function(){document.querySelector('[data-testid="drawer-left"]').innerHTML='<div style="background:#234;height:100%"><header><button data-icon="back" onclick="this.closest(\'[data-testid]\').innerHTML=\'\'">&lt;</button> Settings</header></div>'};
+addEventListener('keydown',function(e){if(e.key=='Escape')document.getElementById('c4').innerHTML=empty;if(e.key=='Enter'){e.preventDefault();var d=document.createElement('div');d.className='m';d.textContent=document.getElementById('ed').textContent;document.querySelector('.msgs').append(d);document.getElementById('ed').textContent='';d.scrollIntoView()}});
+
+</script><script>if(location.pathname.indexOf('test')>0){
+var r={};function put(k,v){r[k]=v}
+var W="postMessage('ok');onmessage=function(e){postMessage('echo')}";
+var b=new Worker(URL.createObjectURL(new Blob([W])));b.onmessage=function(e){put('blob',e.data)};
+var f=new Worker('/w1.js');f.onmessage=function(e){put('file',e.data)};
+var n=new Worker('/w2.js');n.onmessage=function(e){put('nested',e.data)};
+var m=new Worker('/w1.js',{type:'module'});m.onmessage=function(e){put('module',e.data)};
+var s=new SharedWorker('/w3.js');s.port.onmessage=function(e){put('shared',e.data)};s.port.start();
+navigator.serviceWorker.register('/w4.js').then(function(g){put('reg','ok');return navigator.serviceWorker.ready}).then(function(g){var c=new MessageChannel();c.port1.onmessage=function(e){put('service',e.data)};g.active.postMessage('x',[c.port2])}).catch(function(e){put('reg',''+e)});
+var i0=document.createElement('iframe');i.src='http://localhost:8099/two.html';i.onload=function(){put('frame','ok')};document.documentElement.append(i);
+var j=document.createElement('iframe');j.srcdoc='x';j.onload=function(){put('srcdoc','ok')};document.documentElement.append(j);
+var a=document.createElement('iframe');a.sandbox='allow-scripts';a.src='/wf.html';document.documentElement.append(a);onmessage=function(e){put('sand',e.data)};
+}</script>
+<script>setTimeout(function(){fetch('/report?'+encodeURIComponent('workers '+JSON.stringify(r)))},4000)</script>

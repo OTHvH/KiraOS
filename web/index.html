@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiraOS: the phone in your browser</title>
+<meta name="description" content="A Nokia 2720 Flip clone with our own menu, apps and games. The same C code as on the phone, compiled to WebAssembly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%274%27 y=%271%27 width=%278%27 height=%2714%27 rx=%272%27 fill=%27%23ff8a3d%27/%3E%3Crect x=%275%27 y=%273%27 width=%276%27 height=%275%27 fill=%27%23120b18%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="about">
+	<h1>KiraOS</h1>
+	<p>My software for a Nokia 2720 Flip clone, running in your browser. The apps are the same C files as on the phone, compiled to WebAssembly instead of ARM code.</p>
+	<div class="try" aria-label="Things to try">
+		<button data-open="SNAKE">Snake</button>
+		<button data-open="PIP">Pip</button>
+		<button data-open="BRICKS">Bricks</button>
+		<button data-open="GAMEBOY">Game Boy</button>
+		<button data-open="PHOTOS">Photos</button>
+		<button data-open="NOTES">Notes</button>
+		<button data-open="BOOKS">Books</button>
+		<button data-open="MANHWA">Comic</button>
+		<button data-open="SETTINGS">Themes</button>
+	</div>
+	<p class="links"><a href="https://github.com/OTHvH/KiraOS">Source code and the whole story on GitHub</a></p>
+</section>
+
+<section class="stage">
+	<div class="phone" id="phone">
+		<div class="lid">
+			<div class="inside">
+				<span class="ear"></span>
+				<div class="glass"><canvas id="screen" width="240" height="320" role="img" aria-label="Main screen of the phone"></canvas></div>
+			</div>
+			<button class="outside" id="outside" aria-label="Open the phone">
+				<span class="lens"></span>
+				<canvas id="back" width="128" height="128"></canvas>
+			</button>
+		</div>
+		<div class="hinge"></div>
+		<div class="base">
+			<div class="pad">
+				<button class="soft l" data-key="LSOFT" aria-label="Left key"></button>
+				<button class="soft r" data-key="RSOFT" aria-label="Right key"></button>
+				<button class="menu" data-key="MENU" aria-label="Menu">&#9776;</button>
+				<button class="back" data-key="BACK" aria-label="Back">&#8630;</button>
+				<button class="call" data-key="CALL" aria-label="Green key">&#9742;</button>
+				<button class="end" data-key="END" aria-label="Red key">&#9742;</button>
+				<div class="ring">
+					<button class="up" data-key="UP" aria-label="Up"></button>
+					<button class="left" data-key="LEFT" aria-label="Left"></button>
+					<button class="right" data-key="RIGHT" aria-label="Right"></button>
+					<button class="down" data-key="DOWN" aria-label="Down"></button>
+					<button class="ok" data-key="OK" aria-label="OK"></button>
+				</div>
+			</div>
+			<div class="numbers" id="numbers"></div>
+		</div>
+		<button class="edge side" data-key="SIDE" aria-label="Button on the side: apps used last" title="Side button"></button>
+		<button class="edge volup" data-key="VOLUP" aria-label="Volume up" title="Volume up"></button>
+		<button class="edge voldown" data-key="VOLDOWN" aria-label="Volume down" title="Volume down"></button>
+	</div>
+</section>
+
+<section class="help">
+	<div class="actions">
+		<button id="cover">Close the phone</button>
+		<button id="lock">Lock</button>
+		<button id="restart">Restart</button>
+	</div>
+	<h2>Keyboard</h2>
+	<dl>
+		<dt>Arrows, Enter</dt><dd>arrow keys and OK</dd>
+		<dt>Q, W</dt><dd>the two keys under the screen</dd>
+		<dt>Backspace</dt><dd>back</dd>
+		<dt>Esc</dt><dd>red key: leaves an app</dd>
+		<dt>C</dt><dd>green key</dd>
+		<dt>0 to 9, * and #</dt><dd>number keys</dd>
+		<dt>S</dt><dd>button on the side: apps used last</dd>
+		<dt>+ and -</dt><dd>volume</dd>
+	</dl>
+	<h2>What is different here</h2>
+	<p>Calls, texts, camera, radio and music belong to the phone's own software, which is not mine to share. They open a page that says what they do. The internet apps need the phone's Bluetooth.</p>
+	<p id="state" role="status"></p>
+</section>
+</main>
+<script src="apps.js"></script>
+<script src="card/index.js"></script>
+<script src="phone.js"></script>
+</body>
+</html>

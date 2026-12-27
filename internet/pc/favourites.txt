@@ -1,0 +1,7 @@
+# One favourite per line:  name = address
+Google = https://www.google.com
+WhatsApp Web = https://web.whatsapp.com
+Wikipedia = https://en.m.wikipedia.org
+BBC News = https://www.bbc.com/news
+YouTube = https://m.youtube.com
+Weather = https://wttr.in/?0
